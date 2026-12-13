@@ -5,11 +5,11 @@ This is a standalone Vercel deployment for the Flutter mock/sandbox app. It auth
 ## Deploy
 1. Create a Neon PostgreSQL database and copy its pooled connection string.
 2. In Vercel, import this repository and set the project Root Directory to `backend`.
-3. Add `DATABASE_URL`, `JWT_SECRET` (32+ random characters), `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `CORS_ORIGIN` environment variables.
+3. Add `DATABASE_URL`, `JWT_SECRET` (32+ random characters), `ADMIN_EMAIL`, `ADMIN_PASSWORD` (a long random secret; alternatively use a bcrypt `ADMIN_PASSWORD_HASH`), and `CORS_ORIGIN` environment variables.
 4. Deploy. The database table is created automatically on first API request.
 5. Deploy `admin-panel` as a second Vercel project and set its `API_BASE_URL` in `config.js` to this backend URL.
 
-Generate the admin password hash locally with:
+To use a bcrypt hash instead of `ADMIN_PASSWORD`, generate it locally with:
 
 ```bash
 node -e "const b=require('bcryptjs'); b.hash(process.argv[1],12).then(console.log)" 'choose-a-strong-admin-password'
