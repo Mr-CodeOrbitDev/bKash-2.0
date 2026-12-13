@@ -3,8 +3,8 @@ import { ensureSchema, sql } from '@/lib/db';
 import { json, requireAdmin } from '@/lib/security';
 
 export const runtime = 'nodejs';
-import { options } from '@/lib/security';
-export { options };
+import { options as corsOptions } from '@/lib/security';
+export async function OPTIONS() { return corsOptions(); }
 type Context = { params: Promise<{ id: string }> };
 export async function PATCH(request: Request, context: Context) {
   if (!(await requireAdmin(request))) return json({ message: 'Unauthorized' }, 401);
