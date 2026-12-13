@@ -3,8 +3,8 @@ import { ensureSchema, sql } from '@/lib/db';
 import { issueToken, json } from '@/lib/security';
 
 export const runtime = 'nodejs';
-import { options } from '@/lib/security';
-export { options };
+import { options as corsOptions } from '@/lib/security';
+export async function OPTIONS() { return corsOptions(); }
 export async function POST(request: Request) {
   try {
     const body = await request.json();
