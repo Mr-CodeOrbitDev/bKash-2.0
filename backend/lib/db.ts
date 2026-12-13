@@ -16,18 +16,12 @@ export function ensureSchema(): Promise<void> {
   }
 
   if (!schemaReady) {
+    // The app_users table is provisioned in Neon by the database owner.
+    // Runtime requests only verify access; they must not execute DDL.
     schemaReady = (async () => {
-      await sql`CREATE TABLE IF NOT EXISTS app_users (
-        id BIGSERIAL PRIMARY KEY,
-        phone_number VARCHAR(32) UNIQUE NOT NULL,
-        pin_hash TEXT NOT NULL,
-        display_name VARCHAR(120) NOT NULL DEFAULT '',
-        is_active BOOLEAN NOT NULL DEFAULT TRUE,
-        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      )`;
+      await sql`SELECT 1 FROM app_users LIMIT 0`;
     })().catch((error) => {
-      // Permit a later request to retry if the first schema initialization fails.
+      // Permit a later request to retry if the first schema check fails.
       schemaReady = undefined;
       throw error;
     });
