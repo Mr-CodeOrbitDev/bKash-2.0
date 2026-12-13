@@ -1,4 +1,5 @@
 class AppConfig {
   static const String appName = 'Programming Wormhole';
-  static const String baseUrl = 'http://127.0.0.1:8000';
+  // Replace with the deployed Vercel backend URL before building.
+  static const String baseUrl = 'https://YOUR-BACKEND.vercel.app';
 }
