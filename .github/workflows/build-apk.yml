@@ -5,6 +5,10 @@ on:
   push:
     branches:
       - main
+      - feature/backend-admin-auth
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
