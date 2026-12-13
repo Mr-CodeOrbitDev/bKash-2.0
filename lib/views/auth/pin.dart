@@ -22,7 +22,7 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
   Widget build(BuildContext context) {
     final controller=Get.put(AuthController());
     final homeController=Get.put(HomeController());
-    final displayNumber=homeController.userData.value.phoneNumber ?? controller.number.value;
+    final displayNumber=controller.number.value.isNotEmpty ? controller.number.value : (homeController.userData.value.phoneNumber ?? '');
     return Scaffold(
       appBar: const CustomAuthAppBar(),
       body: SingleChildScrollView(child:Padding(padding:const EdgeInsets.only(left:25,right:25),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -30,9 +30,9 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
         Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Image.asset('assets/images/bKash_logo.png',height:45),Lottie.network('https://assets10.lottiefiles.com/packages/lf20_hrczfk4y.json',height:60,width:60)]),
         const SizedBox(height:20),
         Text(state=='register'?'Set PIN Number':'Log In',style:const TextStyle(fontWeight:FontWeight.bold,fontSize:20)),
-        const Text('to your bKash account',style:TextStyle(fontWeight:FontWeight.w300,color:Colors.black,fontSize:20)),
+        const Text('to your app account',style:TextStyle(fontWeight:FontWeight.w300,color:Colors.black,fontSize:20)),
         const SizedBox(height:40),
-        Text('Mobile Number',style:TextStyle(fontWeight:FontWeight.bold,color:Colors.black.withOpacity(0.6))),
+        Text('App Account Number',style:TextStyle(fontWeight:FontWeight.bold,color:Colors.black.withOpacity(0.6))),
         TextFormField(readOnly:true,decoration:InputDecoration(hintText:displayNumber,hintStyle:const TextStyle(color:Colors.black,fontWeight:FontWeight.w400))),
         const SizedBox(height:25),
         Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[const Text('App PIN',style:TextStyle(color:Colors.black,fontWeight:FontWeight.w400)),const Text('Contact administrator for PIN reset',style:TextStyle(color:Colors.pink,fontSize:11))]),
