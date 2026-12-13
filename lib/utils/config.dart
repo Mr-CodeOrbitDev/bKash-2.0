@@ -1,5 +1,4 @@
 class AppConfig {
   static const String appName = 'Programming Wormhole';
-  // Replace with the deployed Vercel backend URL before building.
-  static const String baseUrl = 'https://YOUR-BACKEND.vercel.app';
+  static const String baseUrl = 'https://bkash-2-0-git-feature-backend-admin-auth-mr-codeorbitdev.vercel.app';
 }
