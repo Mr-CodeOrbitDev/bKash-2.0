@@ -40,7 +40,7 @@ class _AuthScreenState extends State<AuthScreen> {
               height: 20,
             ),
             const Text(
-              'Enter mobile number',
+              'Enter app account number',
               style: TextStyle(fontWeight: FontWeight.w300, fontSize: 20),
             ),
             RichText(
@@ -52,7 +52,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     fontSize: 20),
                 children: [
                   TextSpan(
-                    text: 'Login / Registration',
+                    text: 'Login',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
@@ -65,7 +65,7 @@ class _AuthScreenState extends State<AuthScreen> {
             const SizedBox(
               height: 30,
             ),
-            const Text('Mobile Number'),
+            const Text('App Account Number'),
             IntlPhoneField(
               showCountryFlag: false,
               onChanged: (value) {
@@ -83,7 +83,7 @@ class _AuthScreenState extends State<AuthScreen> {
               },
               initialCountryCode: 'BD',
               decoration: InputDecoration(
-                hintText: '01xxxxxxxxx',
+                hintText: 'App account number',
                 hintStyle: TextStyle(
                   color: Colors.black.withOpacity(0.4),
                 ),
