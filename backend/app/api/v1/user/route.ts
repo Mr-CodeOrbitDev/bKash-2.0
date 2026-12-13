@@ -2,8 +2,8 @@ import { ensureSchema, sql } from '@/lib/db';
 import { json, readToken } from '@/lib/security';
 
 export const runtime = 'nodejs';
-import { options } from '@/lib/security';
-export { options };
+import { options as corsOptions } from '@/lib/security';
+export async function OPTIONS() { return corsOptions(); }
 export async function GET(request: Request) {
   const token = await readToken(request);
   if (!token || token.role !== 'user' || !token.sub) return json({ message: 'Unauthorized' }, 401);
