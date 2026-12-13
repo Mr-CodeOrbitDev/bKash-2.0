@@ -1,0 +1,1 @@
+export default function Home() { return <main><h1>Mock Account Authentication API</h1><p>API service is running. This service is for app-specific sandbox accounts only.</p><p>Admin account management is hosted separately.</p></main>; }
