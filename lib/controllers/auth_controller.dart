@@ -6,6 +6,7 @@ import 'package:bKash_flutter/core/services/shared_services.dart';
 import 'package:bKash_flutter/models/user_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:http/http.dart' as http;
 import '../routes/route_names.dart';
 
 class AuthController extends GetxController {
