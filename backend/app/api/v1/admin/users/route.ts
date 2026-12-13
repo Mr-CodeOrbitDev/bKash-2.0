@@ -3,6 +3,8 @@ import { ensureSchema, sql } from '@/lib/db';
 import { json, requireAdmin } from '@/lib/security';
 
 export const runtime = 'nodejs';
+import { options } from '@/lib/security';
+export { options };
 export async function GET(request: Request) {
   if (!(await requireAdmin(request))) return json({ message: 'Unauthorized' }, 401);
   try {
