@@ -24,23 +24,15 @@ class AuthController extends GetxController {
 
   final homeController = Get.put(HomeController());
 
+  // Sandbox accounts are created from the admin panel, so there is no
+  // self-registration / OTP step here — just move straight to the PIN screen.
   Future auth() async {
-    final response = await ApiServices.auth(
-      phoneNumber: number.value,
+    Get.toNamed(
+      RouteNames.pin,
+      arguments: {
+        'state': 'login',
+      },
     );
-
-    if (response.statusCode != 200) {
-      // Error
-      return Get.snackbar('Error', 'Something is wrong');
-    }
-
-    print(response.body);
-
-    final decoded = jsonDecode(response.body);
-
-    SharedServices.setData(SetType.string, 'token', decoded['token']);
-
-    Get.toNamed(RouteNames.otp);
   }
 
   Future verifyOtp() async {
@@ -70,6 +62,35 @@ class AuthController extends GetxController {
         'state': decode['state'],
       },
     );
+  }
+
+  // Calls /api/v1/login with the phone number + PIN already entered.
+  // Returns true on success (token + user stored), false otherwise.
+  Future<bool> loginWithPin() async {
+    final response = await ApiServices.login(
+      phoneNumber: number.value,
+      pin: pin.value,
+    );
+
+    final decoded = jsonDecode(response.body);
+
+    if (response.statusCode != 200) {
+      Get.snackbar('Error', decoded['message'] ?? 'Invalid phone number or PIN');
+      return false;
+    }
+
+    final token = decoded['token'];
+    final user = decoded['user'] ?? {};
+
+    await SharedServices.setData(SetType.string, 'token', token ?? '');
+
+    homeController.userData.value = UserModel(
+      phoneNumber: user['phone_number'],
+      firstName: user['display_name'],
+    );
+    homeController.update();
+
+    return true;
   }
 
   Future setupProfile() async {

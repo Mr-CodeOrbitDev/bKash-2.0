@@ -21,6 +21,20 @@ class ApiServices {
     });
   }
 
+  // Direct phone + PIN login for sandbox accounts created from the admin panel.
+  static Future<http.Response> login({
+    required String phoneNumber,
+    required String pin,
+  }) async {
+    return await http.post(
+      ApiEndpoints.login,
+      body: {
+        'phone_number': phoneNumber,
+        'pin': pin,
+      },
+    );
+  }
+
   static Future<http.Response> sendMoney({
     required String amount,
     required String receiverNumber,

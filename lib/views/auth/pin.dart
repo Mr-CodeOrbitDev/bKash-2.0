@@ -18,6 +18,7 @@ class PinCodeScreen extends StatefulWidget {
 
 class _PinCodeScreenState extends State<PinCodeScreen> {
   bool buttonActive = false;
+  bool submitting = false;
   final _formKey = GlobalKey<FormState>();
 
   static Map arguments = Get.arguments;
@@ -154,17 +155,19 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
         ),
       ),
       bottomNavigationBar: CustomBottomBarButton(
-        enable: buttonActive,
-        onTap: () {
+        enable: buttonActive && !submitting,
+        onTap: () async {
           if (state == 'register') {
             Get.toNamed(RouteNames.name);
-          } else {
-            if (homeController.userData.value.pin != controller.pin.value) {
-              Get.snackbar('Error', 'Invalid PIN Number');
-              return;
-            }
+            return;
+          }
 
-            SharedServices.setData(
+          setState(() => submitting = true);
+          final success = await controller.loginWithPin();
+          setState(() => submitting = false);
+
+          if (success) {
+            await SharedServices.setData(
               SetType.string,
               'phone',
               homeController.userData.value.phoneNumber,
