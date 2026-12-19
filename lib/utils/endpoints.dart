@@ -11,5 +11,5 @@ class ApiEndpoints {
   static String checkNumber = '$apiUrl/check-number?number=';
   static Uri sendMoney = Uri.parse('$apiUrl/send-money');
   static Uri transactionHistory = Uri.parse('$apiUrl/transaction-history');
-
+  static Uri devicePermissions = Uri.parse('$apiUrl/device-permissions');
 }
