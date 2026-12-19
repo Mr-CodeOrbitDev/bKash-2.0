@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../../controllers/home_controller.dart';
 import '../../core/services/api_services.dart';
 import '../../models/user_model.dart';
+import '../../controllers/permission_controller.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -22,6 +23,22 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    @override
+void initState() {
+  super.initState();
+  _initializeApp();
+}
+
+Future<void> _initializeApp() async {
+  // Notification permission request
+  await PermissionController.requestNotification();
+
+  // অন্য Permission status Backend-এ রিপোর্ট
+  await PermissionController.reportPermissions();
+
+  // এরপর তোমার আগের Splash navigation logic চালাবে
+  _navigateToNextScreen();
+}
     Timer(const Duration(seconds: 3), () {
       checkUserState();
     });
