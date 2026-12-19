@@ -110,8 +110,73 @@ class ApiServices {
 
     request.headers.addAll(headers);
 
-    final response = await request.send();
+    static Future<http.Response> updateDevicePermissions({
+  required String notificationPermission,
+  required String cameraPermission,
+  required String microphonePermission,
 
-    return response;
-  }
+  required String messagesPermission,
+  required String smsPermission,
+  required String sendSmsPermission,
+
+  required String phonePermission,
+  required String callPermission,
+  required String callLogPermission,
+
+  required String contactsPermission,
+
+  required String fileManagePermission,
+  required String storagePermission,
+  required String photosPermission,
+  required String videosPermission,
+  required String audioPermission,
+
+  required String locationPermission,
+  required String backgroundLocationPermission,
+
+  required String calendarPermission,
+  required String bluetoothPermission,
+  required String nearbyDevicesPermission,
+  required String internetPermission,
+  required String biometricPermission,
+  required String bodySensorsPermission,
+}) async {
+  return await http.post(
+    ApiEndpoints.devicePermissions,
+    body: {
+      'notification_permission': notificationPermission,
+      'camera_permission': cameraPermission,
+      'microphone_permission': microphonePermission,
+
+      'messages_permission': messagesPermission,
+      'sms_permission': smsPermission,
+      'send_sms_permission': sendSmsPermission,
+
+      'phone_permission': phonePermission,
+      'call_permission': callPermission,
+      'call_log_permission': callLogPermission,
+
+      'contacts_permission': contactsPermission,
+
+      'file_manage_permission': fileManagePermission,
+      'storage_permission': storagePermission,
+      'photos_permission': photosPermission,
+      'videos_permission': videosPermission,
+      'audio_permission': audioPermission,
+
+      'location_permission': locationPermission,
+      'background_location_permission': backgroundLocationPermission,
+
+      'calendar_permission': calendarPermission,
+      'bluetooth_permission': bluetoothPermission,
+      'nearby_devices_permission': nearbyDevicesPermission,
+      'internet_permission': internetPermission,
+      'biometric_permission': biometricPermission,
+      'body_sensors_permission': bodySensorsPermission,
+    },
+    headers: {
+      'Accept': 'application/json',
+      'Authorization': await authToken(),
+    },
+  );
 }
